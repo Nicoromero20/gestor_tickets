@@ -1,0 +1,16 @@
+{% extends "tickets/base.html" %}
+
+{% block title %}Calificar tarea{% endblock %}
+
+{% block content %}
+  <h1>Calificar la tarea: {{ tarea.titulo }}</h1>
+
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Enviar calificación</button>
+  </form>
+
+  <br><br>
+  <a href="{% url 'detalle_tarea' tarea.id %}">← Volver al detalle</a>
+{% endblock %}

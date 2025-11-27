@@ -1,0 +1,16 @@
+{% extends "tickets/base.html" %}
+
+{% block title %}Cerrar y eliminar tarea{% endblock %}
+
+{% block content %}
+  <h2>Cerrar y eliminar tarea: {{ tarea.titulo }}</h2>
+  <p>Antes de eliminar el ticket, puedes dejar un comentario de cierre:</p>
+
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">✅ Cerrar y eliminar</button>
+  </form>
+
+  <a href="{% url 'detalle_tarea' tarea.id %}">← Volver al detalle</a>
+{% endblock %}

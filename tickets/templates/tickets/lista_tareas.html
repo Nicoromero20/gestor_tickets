@@ -1,0 +1,28 @@
+{% extends 'tickets/base.html' %}
+
+{% block title %}Lista de Tareas{% endblock %}
+
+{% block content %}
+
+
+<h1>Gestor Tareas</h1>
+<h2>Lista de Tareas</h2>
+<ul>
+  {% for tarea in tareas %}
+    <li>
+      <a href="{% url 'detalle_tarea' tarea.id %}">{{ tarea.titulo }}</a> - {{ tarea.estado }}
+      <a href="{% url 'calificar_tarea' tarea.id %}">Calificar</a>
+      <a href="{% url 'editar_tarea' tarea.id %}">✏️ Editar tarea</a>
+
+    </li>
+  {% empty %}
+    <li>No hay tareas registradas.</li>
+  {% endfor %}
+</ul>
+{% endblock %}
+
+<a href="{% url 'crear_tarea' %}">➕ Crear nueva tarea</a>
+<br>
+
+</br>
+<a href="{% url 'lista_calificaciones' %}">📊 Ver calificaciones</a>

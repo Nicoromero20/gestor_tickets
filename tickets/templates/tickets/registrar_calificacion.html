@@ -1,0 +1,7 @@
+<h1>Calificar la experiencia</h1>
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Enviar</button>
+</form>
+<a href="{% url 'lista_calificaciones' %}">Ver calificaciones</a>

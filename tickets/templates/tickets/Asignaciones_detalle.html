@@ -1,0 +1,28 @@
+{% extends 'tickets/base.html' %}
+
+{% block title %}Asignaciones - {{ rol_nombre }}{% endblock %}
+
+{% block content %}
+
+<h2>Tareas asignadas a {{ rol_nombre }}</h2>
+
+<div class="card">
+<ul class="task-list">
+
+    {% for tarea in tareas %}
+    <li class="task-item">
+        <span>
+            <a class="task-title" href="{% url 'detalle_tarea' tarea.id %}">
+                {{ tarea.titulo }}
+            </a>
+            <span class="task-status">{{ tarea.estado }}</span>
+        </span>
+    </li>
+    {% empty %}
+    <li>No hay tareas para este rol.</li>
+    {% endfor %}
+
+</ul>
+</div>
+
+{% endblock %}

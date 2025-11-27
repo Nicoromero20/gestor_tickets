@@ -1,0 +1,20 @@
+{% extends "tickets/base.html" %}
+
+{% block title %}Calificaciones recibidas{% endblock %}
+
+{% block content %}
+  <h1>Calificaciones recibidas</h1>
+  <ul>
+    {% for c in calificaciones %}
+      <li>
+        <strong>{{ c.nombre }}</strong> ({{ c.puntaje }}/10)<br>
+        {{ c.comentario }}<br>
+        {% if c.tarea %}
+          <a href="{% url 'calificar_tarea' c.tarea.id %}">📝 Calificar esta tarea</a>
+        {% endif %}
+      </li>
+    {% empty %}
+      <li>No hay calificaciones aún.</li>
+    {% endfor %}
+  </ul>
+{% endblock %}

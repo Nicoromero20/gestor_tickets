@@ -1,0 +1,21 @@
+{% extends "tickets/base.html" %}
+
+{% block title %}Crear tarea{% endblock %}
+
+{% block content %}
+
+<h2>Crear nueva tarea</h2>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+
+    <button type="submit" name="action" value="guardar_sqlite">
+        Guardar normal
+    </button>
+
+    <button type="submit" name="action" value="guardar_mongo">
+        Guardar en MongoDB
+    </button>
+</form>
+  <a href="{% url 'lista_tareas' %}">← Volver a la lista</a>
+{% endblock %}
